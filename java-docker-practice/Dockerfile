@@ -1,4 +1,4 @@
-# devbox: the container where you write, compile, and run Java code.
+# devbox: the container where Java code writes, compiles, and run
 FROM eclipse-temurin:21-jdk
 
 RUN apt-get update && \

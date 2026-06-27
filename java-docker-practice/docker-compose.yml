@@ -1,18 +1,17 @@
 services:
-
-  # ---- Oracle Database (Free / 23ai) — for the JDBC and PL/SQL days ----
-  oracle-db:
+  # ---- Oracle Database - for the JDBC and PL/SQL ---
+  oracle_db:
     image: gvenzl/oracle-free:23-slim
     container_name: oracle-db
     environment:
-      ORACLE_PASSWORD: SysPassword1        # SYS/SYSTEM password
-      APP_USER: practice                   # your everyday DB user
-      APP_USER_PASSWORD: practice123
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD}
+      APP_USER: practice
+      APP_USER_PASSWORD: ${APP_USER_PASSWORD}
     ports:
-      - "1521:1521"
+      - ${ORACLE_PORTS}
     volumes:
-      - oracle-data:/opt/oracle/oradata          # persists DB data across restarts
-      - ./db-init:/container-entrypoint-initdb.d # auto-runs your schema script on first start
+      - oracle-data:/opt/oracle/oradata           # persist DB data across restarts
+      - ./db-init:/container-entrypoint-initdb.d  # auto-runs the schema script on first start
     healthcheck:
       test: ["CMD", "healthcheck.sh"]
       interval: 15s
@@ -20,32 +19,33 @@ services:
       retries: 20
       start_period: 60s
 
-  # ---- Tomcat — for the Servlets days ----
+  # --- tomcat - for the servlets ----
   tomcat:
     image: tomcat:10.1-jdk21-temurin
     container_name: tomcat
     ports:
-      - "8080:8080"
+      - ${TOMCAT_PORTS}
     volumes:
       - ./webapps:/usr/local/tomcat/webapps   # drop a .war here and Tomcat auto-deploys it
 
-  # ---- devbox — where you write and run Java code ----
+  # --- devbox - where the code is written and run ----
   devbox:
     build: .
     container_name: devbox
     depends_on:
-      oracle-db:
+      oracle_db:
         condition: service_healthy
       tomcat:
         condition: service_started
     volumes:
-      - ./workspace:/workspace   # your Java projects (Maven, source files)
-      - ./webapps:/webapps       # same folder Tomcat watches — copy .war files here
+      - ./workspace:/workspace    # Java projects (Maven, source files)
+      - ./webapps:/webapps        # same folder Tomcat watches - copy .war files here
     ports:
-      - "8081:8080"   # reachable at localhost:8081, for Spring Boot's embedded server (Bonus Days)
+      - ${DEVBOX_PORTS}   # reachable for spring boot's server
     working_dir: /workspace
     stdin_open: true
     tty: true
 
 volumes:
   oracle-data:
+

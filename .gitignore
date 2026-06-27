@@ -1,0 +1,98 @@
+# ===================================================================
+# Java / Maven
+# ===================================================================
+*.class
+*.log
+*.ctxt
+hs_err_pid*
+replay_pid*
+.mtj.tmp/
+
+# Build output (both Maven modules: practice-app, servlet-app)
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.flattened-pom.xml
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Packaged artifacts (rebuild these locally — no need to version them)
+*.jar
+*.war
+*.ear
+*.nar
+
+# ===================================================================
+# IDEs
+# ===================================================================
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# Eclipse
+.classpath
+.project
+.settings/
+.apt_generated/
+.factorypath
+bin/
+
+# NetBeans
+nbproject/private/
+build/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# VS Code
+.vscode/
+
+# ===================================================================
+# OS-generated files
+# ===================================================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
+
+# ===================================================================
+# This project specifically (Docker practice environment)
+# ===================================================================
+# Built WAR files Tomcat picks up at runtime — rebuild with `mvn package`,
+# no need to commit the binary itself
+webapps/*.war
+
+# Spring Boot starter project generated locally during Bonus Days 11-12
+# (delete this line if you want to track your Spring Boot code instead)
+/workspace/spring-practice/
+spring-practice.zip
+
+# Local environment / secrets, if you ever externalize DB credentials
+.env
+.env.local
+*.env
+
+# Misc local exports / backups
+*.dmp
+*.bak
+logs/
+*.log

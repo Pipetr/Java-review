@@ -3,6 +3,8 @@
 -- tables actually land where you expect them, then build the same
 -- schema used throughout the PL/SQL practice file.
 
+ALTER SESSION SET CONTAINER = FREEPDB1;
+
 ALTER SESSION SET CURRENT_SCHEMA = PRACTICE;
 
 CREATE TABLE departments (

@@ -4,8 +4,8 @@ services:
     image: gvenzl/oracle-free:23-slim
     container_name: oracle-db
     environment:
-      ORACLE_PASSWORD: ${ORACLE_PASSWORD}
-      APP_USER: practice
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD}   # system password
+      APP_USER: ${ORACLE_DB_USER}                    # your everyday DB user
       APP_USER_PASSWORD: ${APP_USER_PASSWORD}
     ports:
       - ${ORACLE_PORTS}
@@ -43,6 +43,8 @@ services:
     ports:
       - ${DEVBOX_PORTS}   # reachable for spring boot's server
     working_dir: /workspace
+    env_file:
+      - ./.env
     stdin_open: true
     tty: true
 

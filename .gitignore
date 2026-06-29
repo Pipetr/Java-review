@@ -87,7 +87,7 @@ webapps/*.war
 spring-practice.zip
 
 # Local environment / secrets, if you ever externalize DB credentials
-.env
+java-docker-practice/.env
 .env.local
 *.env
 

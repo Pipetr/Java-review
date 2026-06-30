@@ -17,6 +17,7 @@ public class Book {
         setIsbn(isbn);
         setTitle(title);
         setAuthor(author);
+        setCheckedOut(false);
     }
 
     public String getIsbn() {
@@ -74,6 +75,7 @@ public class Book {
                 "isbn='" + isbn + '\'' +
                 ", title='" + title + '\'' +
                 ", author='" + author + '\'' +
+                ", checkedOut=" + checkedOut +
                 '}';
     }
 

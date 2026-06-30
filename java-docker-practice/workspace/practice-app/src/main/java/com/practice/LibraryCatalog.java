@@ -25,25 +25,21 @@ public class LibraryCatalog {
             System.out.println("Book with ISBN " + book.getIsbn() + " has been added." );
             return;
         }
-        try{
-            for (Book b: this.books){
-                if(!book.equals(b)){
-                    this.books.add(book);
-                    System.out.println("Book with ISBN " + book.getIsbn() + " has been added.");
-                    break;
-                }else{
-                    System.out.println("Book with ISBN " + book.getIsbn() + " already exists.");
-                    System.out.println("Book has not been added");
-                }
+        for (Book b: this.books){
+            if(!book.equals(b)){
+                this.books.add(book);
+                System.out.println("Book with ISBN " + book.getIsbn() + " has been added.");
+                break;
+            }else{
+                System.out.println("Book with ISBN " + book.getIsbn() + " already exists.");
+                System.out.println("Book has not been added");
             }
-        }catch (Exception e){
-            System.out.println(e.getMessage());
         }
-
     }
 
     public void removeBook(String isbn) throws BookNotFoundException {
         boolean bookExist = false;
+        System.out.println("Removing book...");
         for (Book b: this.books){
             if(b.getIsbn().equals(isbn)){
                 this.books.remove(b);

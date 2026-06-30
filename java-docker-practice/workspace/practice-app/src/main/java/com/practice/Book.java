@@ -25,9 +25,15 @@ public class Book {
 
     public void setIsbn(String isbn) {
         if (isbn.length() >=10 && isbn.length() <=13){
-            if(StringUtils.isNumeric(isbn)) this.isbn = isbn;
+            if(StringUtils.isNumeric(isbn)) {
+                this.isbn = isbn;
+            } else {
+                throw new IllegalArgumentException("Invalid ISBN format, must be only digits");
+            }
+        } else{
+            throw new IllegalArgumentException("Invalid ISBN length, must be between 10 and 13 digits");
         }
-        throw new IllegalArgumentException("Invalid ISBN");
+
     }
 
     public String getTitle() {
@@ -38,7 +44,7 @@ public class Book {
         if(title.length() >= 3) {
             this.title = title;
         }else {
-            throw new IllegalArgumentException("Invalid title");
+            throw new IllegalArgumentException("Invalid title, must be at least 3 characters long");
         }
     }
 
@@ -50,7 +56,7 @@ public class Book {
         if(author.length() >= 3){
             this.author = author;
         }else {
-            throw new IllegalArgumentException("Invalid Author");
+            throw new IllegalArgumentException("Invalid author, must be at least 3 characters long");
         }
     }
 
@@ -69,5 +75,17 @@ public class Book {
                 ", title='" + title + '\'' +
                 ", author='" + author + '\'' +
                 '}';
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Book book = (Book) o;
+        return Objects.equals(getIsbn(), book.getIsbn());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(getIsbn());
     }
 }

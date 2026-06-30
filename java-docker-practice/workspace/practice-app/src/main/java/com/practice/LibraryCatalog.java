@@ -1,12 +1,17 @@
 package com.practice;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
 public class LibraryCatalog {
-    private Collection<Book> books;
+    private final Collection<Book> books;
+
+    public LibraryCatalog() {
+        books = new ArrayList<>();
+    }
 
     public Collection<Book> getBooks() {
         return books;
@@ -14,13 +19,27 @@ public class LibraryCatalog {
 
     public void addBook(Book book){
         // Check if the isbn is already in the books
-        for (Book b: this.books){
-            if(!book.equals(b)){
-                this.books.add(book);
-            }else{
-                System.out.println("Book with ISBN " + book.getIsbn() + " already exists.");
-            }
+        System.out.println("Adding a new book...");
+        if (books.isEmpty()){
+            this.books.add(book);
+            System.out.println("Book with ISBN " + book.getIsbn() + " has been added." );
+            return;
         }
+        try{
+            for (Book b: this.books){
+                if(!book.equals(b)){
+                    this.books.add(book);
+                    System.out.println("Book with ISBN " + book.getIsbn() + " has been added.");
+                    break;
+                }else{
+                    System.out.println("Book with ISBN " + book.getIsbn() + " already exists.");
+                    System.out.println("Book has not been added");
+                }
+            }
+        }catch (Exception e){
+            System.out.println(e.getMessage());
+        }
+
     }
 
     public void removeBook(String isbn) throws BookNotFoundException {

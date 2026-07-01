@@ -6,7 +6,7 @@ public class Library {
 
 
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws BookNotFoundException {
         LibraryCatalog catalog = new LibraryCatalog();
         catalog.addBook(new Book("0306406152", "Stephenwolf", "Hermann Hesse"));
         catalog.addBook(new Book("0306406152", "Different Title", "Different Author"));
@@ -15,19 +15,26 @@ public class Library {
         // find a book by author
         List<Book> booksByAuthor = catalog.findByAuthor(" Hermann Hesse ");
         for(Book b: booksByAuthor){
+            System.out.println("books found for " + b.getAuthor() + ": " + b.getTitle());
+        }
+
+        // check out a book
+        catalog.checkOut("0306406152");
+
+        //catalog.checkOut("0306406152");
+        for(Book b: catalog.getAllBooksSortedByTitle()){
             System.out.println(b.toString());
         }
-        System.out.println("Books checked out: " + catalog.getBooks().stream().filter(Book::isCheckedOut).count());
-        // check out a book
-        String book = catalog.checkOut("0306406152");
-        System.out.println(book + " Checked out");
-        //catalog.checkOut("0306406152");
-        System.out.println("Books checked out: " + catalog.getBooks().stream().filter(Book::isCheckedOut).count());
         // check in a book
         catalog.checkIn("0306406152");
-        System.out.println("Books checked out: " + catalog.getBooks().stream().filter(Book::isCheckedOut).count());
-        System.out.println(catalog.getBooks().toString());
+        for(Book b: catalog.getAllBooksSortedByTitle()){
+            System.out.println(b.toString());
+        }
 
+        catalog.removeBook("1234567890");
+        for(Book b: catalog.getAllBooksSortedByTitle()){
+            System.out.println(b.toString());
+        }
         catalog.removeBook("9999999999");
     }
 

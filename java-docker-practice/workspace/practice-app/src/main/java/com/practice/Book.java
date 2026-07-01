@@ -11,21 +11,19 @@ public class Book {
     private String isbn;
     private String title;
     private String author;
-    private boolean checkedOut;
 
     public Book(String isbn, String title, String author) {
         setIsbn(isbn);
         setTitle(title);
         setAuthor(author);
-        setCheckedOut(false);
     }
 
     public String getIsbn() {
         return isbn;
     }
 
-    public void setIsbn(String isbn) {
-        if (isbn.length() >=10 && isbn.length() <=13){
+    private void setIsbn(String isbn) {
+        if (isbn.length() ==10 || isbn.length() ==13){
             if(StringUtils.isNumeric(isbn)) {
                 this.isbn = isbn;
             } else {
@@ -41,7 +39,7 @@ public class Book {
         return title;
     }
 
-    public void setTitle(String title) {
+    private void setTitle(String title) {
         if(title.length() >= 3) {
             this.title = title;
         }else {
@@ -53,20 +51,12 @@ public class Book {
         return author;
     }
 
-    public void setAuthor(String author) {
+    private void setAuthor(String author) {
         if(author.length() >= 3){
             this.author = author;
         }else {
             throw new IllegalArgumentException("Invalid author, must be at least 3 characters long");
         }
-    }
-
-    public boolean isCheckedOut() {
-        return checkedOut;
-    }
-
-    public void setCheckedOut(boolean checkedOut) {
-        this.checkedOut = checkedOut;
     }
 
     @Override
@@ -75,7 +65,6 @@ public class Book {
                 "isbn='" + isbn + '\'' +
                 ", title='" + title + '\'' +
                 ", author='" + author + '\'' +
-                ", checkedOut=" + checkedOut +
                 '}';
     }
 

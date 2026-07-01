@@ -1,95 +1,78 @@
 package com.practice;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.List;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class LibraryCatalog {
-    private final Collection<Book> books;
+    private final HashMap<String, Book> books;
+    private final Set<String> isbnsCheckedOut;
 
     public LibraryCatalog() {
-        books = new ArrayList<>();
+        books = new HashMap<>();
+        isbnsCheckedOut = new HashSet<>();
     }
 
-    public Collection<Book> getBooks() {
-        return books;
-    }
-
-    public void addBook(Book book){
+    public void addBook(Book newBook){
         // Check if the isbn is already in the books
         System.out.println("Adding a new book...");
-        if (books.isEmpty()){
-            this.books.add(book);
-            System.out.println("Book with ISBN " + book.getIsbn() + " has been added." );
-            return;
-        }
-        for (Book b: this.books){
-            if(!book.equals(b)){
-                this.books.add(book);
-                System.out.println("Book with ISBN " + book.getIsbn() + " has been added.");
-                break;
-            }else{
-                System.out.println("Book with ISBN " + book.getIsbn() + " already exists.");
-                System.out.println("Book has not been added");
-            }
+        if(!books.containsKey(newBook.getIsbn())){
+            books.put(newBook.getIsbn(), newBook);
+            System.out.println("Book with ISBN " + newBook.getIsbn() + " has been added." );
+        } else {
+            System.out.println("Book with ISBN " + newBook.getIsbn() + " already exists.");
+            System.out.println("Book has not been added");
         }
     }
 
     public void removeBook(String isbn) throws BookNotFoundException {
-        boolean bookExist = false;
         System.out.println("Removing book...");
-        for (Book b: this.books){
-            if(b.getIsbn().equals(isbn)){
-                this.books.remove(b);
-                System.out.println("Book with ISBN " + isbn + " has been removed.");
-                bookExist = true;
-                break;
-            }
+
+        if(books.containsKey(isbn)) {
+            this.books.remove(isbn);
+            isbnsCheckedOut.remove(isbn);
+            System.out.println("Book with ISBN " + isbn + " has been removed.");
+            return;
         }
-        if (!bookExist) {
-            throw new BookNotFoundException("Book with ISBN " + isbn + " was not found");
-        }
+        throw new BookNotFoundException("The ISBN passed was not found");
     }
 
     public List<Book> findByAuthor(String author){
-        return this.books.stream()
-                .filter(b -> b.getAuthor().equals(author.trim()))
+        return this.books.values().stream()
+                .filter(book -> book.getAuthor().equalsIgnoreCase(author.trim()))
                 .toList();
     }
 
-    public String checkOut(String isbn) throws BookNotFoundException {
-        for (Book b : this.books){
-            if(b.getIsbn().equals(isbn)){
-                if(b.isCheckedOut()){
-                    throw new IllegalStateException("Book with ISBN " + isbn + " is already checked out.");
-                }
-                b.setCheckedOut(true);
-                System.out.println("Book with ISBN " + isbn + " has been checked out.");
-                return b.getTitle();
+    public void checkOut(String isbn) throws BookNotFoundException {
+        if(this.books.containsKey(isbn)){
+            if (this.isbnsCheckedOut.contains(isbn)) {
+                throw new IllegalStateException("Book " + isbn + "is already checked Out");
+            }else{
+                this.isbnsCheckedOut.add(isbn);
+                System.out.println("Book with ISBN " + isbn + " has been checked out successfully.");
             }
+        }else{
+            throw new BookNotFoundException("Book with ISBN " + isbn + " not found.");
         }
-        throw new BookNotFoundException("Book with ISBN " + isbn + " was not found");
     }
 
     public void checkIn(String isbn) throws  BookNotFoundException{
-        for (Book b: this.books){
-            if(b.getIsbn().equals(isbn)) {
-                if (!b.isCheckedOut()) {
-                    throw new IllegalStateException("Book with ISBN " + isbn + " is not checked out.");
-                }
-                b.setCheckedOut(false);
-                System.out.println("Book with ISBN " + isbn + " has been checked in.");
-                return;
+        if(this.books.containsKey(isbn)){
+            if(this.isbnsCheckedOut.contains(isbn)){
+                this.isbnsCheckedOut.remove(isbn);
+                System.out.println("Book checked in!");
+            }else{
+                System.out.println("Book with ISBN " + isbn + " was not checked out.");
+                throw new IllegalStateException("Book with ISBN " + isbn + " was not checked out.");
             }
+        }else{
+            throw new BookNotFoundException("Book with ISBN " + isbn + " was not found.");
         }
-        throw new BookNotFoundException("Book with ISBN " + isbn + " was not found" );
     }
 
     public List<Book> getAllBooksSortedByTitle(){
-        return this.books.stream().sorted(Comparator.comparing(Book::getTitle))
-                .collect(Collectors.toList());
+        return this.books.values().stream()
+                .sorted(Comparator.comparing(Book::getTitle))
+                .toList();
     }
 
 }

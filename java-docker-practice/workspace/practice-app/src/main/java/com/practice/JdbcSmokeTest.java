@@ -14,7 +14,6 @@ public class JdbcSmokeTest {
     public static void main(String[] args) throws Exception {
 
         String URL = System.getenv("ORACLE_DB_URL");
-        System.out.println(URL);
         String USER = System.getenv("ORACLE_DB_USER");
         String PASSWORD = System.getenv("APP_USER_PASSWORD");
 

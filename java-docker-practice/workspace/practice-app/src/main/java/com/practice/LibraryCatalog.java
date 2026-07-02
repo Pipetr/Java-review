@@ -1,15 +1,20 @@
 package com.practice;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 public class LibraryCatalog {
     private final HashMap<String, Book> books;
     private final Set<String> isbnsCheckedOut;
+    private SortingStrategy sortingStrategy;
 
-    public LibraryCatalog() {
+    public LibraryCatalog(SortingStrategy sortingStrategy) {
         books = new HashMap<>();
         isbnsCheckedOut = new HashSet<>();
+        this.sortingStrategy = sortingStrategy;
+    }
+
+    public void setSortingStrategy(SortingStrategy sortingStrategy){
+        this.sortingStrategy = sortingStrategy;
     }
 
     public void addBook(Book newBook){
@@ -69,10 +74,12 @@ public class LibraryCatalog {
         }
     }
 
-    public List<Book> getAllBooksSortedByTitle(){
-        return this.books.values().stream()
-                .sorted(Comparator.comparing(Book::getTitle))
-                .toList();
+    public List<Book> getAllBooksSorted(){
+        List<Book> sortedBooks = new ArrayList<>();
+        if(sortingStrategy != null){
+           sortedBooks = sortingStrategy.sort(this.books);
+        }
+        return sortedBooks;
     }
 
 }

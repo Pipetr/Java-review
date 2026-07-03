@@ -2,40 +2,67 @@ package com.practice;
 
 import java.util.NoSuchElementException;
 
-public class Queue {
-    static class CircularQueue<T>{
-        private T[] data;
-        private int front, rear, size;
+public class Queue<T> {
 
+    private Node<T> head;
+    private Node<T> tail;
+    int size = 0;
 
-        @SuppressWarnings("unchecked")
-        public CircularQueue(int capacity){
-            data = (T[]) new Object[capacity];
-            front = rear = size = 0;
+    static class Node<T>{
+        T data;
+        Node<T> next;
+
+        Node(T data){
+            this.data = data;
         }
 
-        public void enqueue(T value){
-            if(size == data.length) return; // Queue is full
-            data[rear] = value;
-            rear = (rear + 1) % data.length;
-            size++;
-        }
+    }
 
-        public T dequeue(){
-            if (size == 0) throw new NoSuchElementException("Queue is empty");
-            T result = data[front];
-            front = (front + 1) % data.length;
-            size--;
-            return result;
+    public void enqueue(T value){
+        Node<T> newNode = new Node<>(value);
+        if(tail != null){
+            tail.next = newNode;
         }
+        tail = newNode;
+        if(head == null){
+            head = tail;
+        }
+        size++;
+    }
 
-        public T peek(){
-            if(size == 0) throw new NoSuchElementException("Queue is empty");
-            return data[front];
+    public T dequeue(){
+        if(isEmpty()){
+            throw new NoSuchElementException("Queue is Empty");
         }
-        public boolean  isEmpty(){
-            return size == 0;
+        T data = head.data;
+        head = head.next;
+        // if head becomes null, the queue is empty.
+        if (head == null){
+            tail = null;
         }
+        size--;
+        return data;
+    }
 
+    public T peek(){
+        if(isEmpty()){
+            throw new NoSuchElementException("Queue is empty");
+        }
+        return head.data;
+    }
+
+    public T bottom(){
+        if(isEmpty()){
+            throw new NoSuchElementException("Queue is empty");
+        }
+        return tail.data;
+    }
+
+    public boolean  isEmpty(){
+        return size == 0;
+    }
+
+    public int size(){
+        return size;
     }
 }

@@ -21,7 +21,7 @@ public class StackQueue {
 //        }
 //        System.out.println("Stack is empty? " + stack.isEmpty());
 
-        Queue.CircularQueue<Book> queue = new Queue.CircularQueue<>(3);
+        Queue<Book> queue = new Queue<>();
         System.out.println("Queue is empty? " + queue.isEmpty());
         System.out.println("queueing...");
         System.out.println("First element...");
@@ -30,15 +30,16 @@ public class StackQueue {
         queue.enqueue(new Book("0987654321", "The second Book", "Someone Else"));
         System.out.println("Third element...");
         queue.enqueue(new Book("0987654321", "The third book", "A. Third Author"));
-        System.out.println("Queue should be full at this point");
         System.out.println("try to enqueue another element...");
         queue.enqueue(new Book("1111111111", "The fourth Book", "Another Author"));
         System.out.println("Queue peek: "+ queue.peek());
+        System.out.println("Queue bottom: "+ queue.bottom());
         System.out.println("Start dequeuing...");
         System.out.println(queue.dequeue());
         System.out.println(queue.dequeue());
         System.out.println(queue.dequeue());
-        System.out.println("Let's see if there is a fourth Book");
+        System.out.println(queue.dequeue());
+        System.out.println("Let's see if there is a fifth Book");
         try{
             System.out.println(queue.dequeue());
         }catch (Exception e){

@@ -10,9 +10,8 @@ public interface SortingStrategy {
     /**
      * Sort method
      *
-     * @param itemsList is HashMap of:
-     *                  - Key: String representing the book's title
-     *                  - Value: Book object
+     * @param itemsList is List of Book objects
+     *
      * @return List of sorted books
      */
     List<Book> sort(List<Book> itemsList);

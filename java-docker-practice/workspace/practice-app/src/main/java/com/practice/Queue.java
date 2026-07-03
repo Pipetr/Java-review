@@ -6,7 +6,7 @@ public class Queue<T> {
 
     private Node<T> head;
     private Node<T> tail;
-    int size = 0;
+    private int size = 0;
 
     static class Node<T>{
         T data;

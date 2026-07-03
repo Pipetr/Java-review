@@ -20,7 +20,7 @@ public class BookFieldDAO {
             while((nextLine = br.readNext()) != null){
                 // print data
                 try{
-                    if (nextLine.length > 1){
+                    if (nextLine.length >= 3){
                         Book book = new Book(nextLine[0], nextLine[1], nextLine[2]);
                         books.add(book);
                     }

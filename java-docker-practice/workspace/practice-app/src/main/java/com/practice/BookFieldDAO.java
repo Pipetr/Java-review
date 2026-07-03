@@ -19,13 +19,18 @@ public class BookFieldDAO {
             String[] nextLine;
             while((nextLine = br.readNext()) != null){
                 // print data
-                if (nextLine.length > 1){
-                    Book book = new Book(nextLine[0], nextLine[1], nextLine[2]);
-                    books.add(book);
+                try{
+                    if (nextLine.length > 1){
+                        Book book = new Book(nextLine[0], nextLine[1], nextLine[2]);
+                        books.add(book);
+                    }
+                }catch(IllegalArgumentException e){
+                    System.out.println("Book creation failed");
+                    System.out.println(e.getMessage());
                 }
             }
 
-        } catch (CsvValidationException | IOException  | IllegalArgumentException e) {
+        } catch (CsvValidationException | IOException e) {
             System.out.println("Warning: " + e.getMessage());
         }
         return books;

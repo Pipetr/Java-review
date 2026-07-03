@@ -77,7 +77,7 @@ public class LibraryCatalog {
     public List<Book> getAllBooksSorted(){
         List<Book> sortedBooks = new ArrayList<>();
         if(sortingStrategy != null){
-           sortedBooks = sortingStrategy.sort(this.books);
+           sortedBooks = sortingStrategy.sort(this.books.values().stream().toList());
         }
         return sortedBooks;
     }

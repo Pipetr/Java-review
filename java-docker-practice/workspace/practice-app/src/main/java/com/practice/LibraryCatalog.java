@@ -1,15 +1,16 @@
 package com.practice;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class LibraryCatalog {
-    private final HashMap<String, Book> books;
+    private final ConcurrentHashMap<String, Book> books;
     private final Set<String> isbnsCheckedOut;
     private SortingStrategy sortingStrategy;
 
     public LibraryCatalog(SortingStrategy sortingStrategy) {
-        books = new HashMap<>();
-        isbnsCheckedOut = new HashSet<>();
+        books = new ConcurrentHashMap<>();
+        isbnsCheckedOut = ConcurrentHashMap.newKeySet();
         this.sortingStrategy = sortingStrategy;
     }
 
@@ -20,8 +21,7 @@ public class LibraryCatalog {
     public void addBook(Book newBook){
         // Check if the isbn is already in the books
         System.out.println("Adding a new book...");
-        if(!books.containsKey(newBook.getIsbn())){
-            books.put(newBook.getIsbn(), newBook);
+        if(books.putIfAbsent(newBook.getIsbn(), newBook)==null){
             System.out.println("Book with ISBN " + newBook.getIsbn() + " has been added." );
         } else {
             System.out.println("Book with ISBN " + newBook.getIsbn() + " already exists.");
@@ -48,12 +48,14 @@ public class LibraryCatalog {
     }
 
     public void checkOut(String isbn) throws BookNotFoundException {
+        // containsKey() is a good validation but, another thread could call 'remove' between this
+        // and isbnChekedOut adding step, the checkout would success but the book would no longer exists
         if(this.books.containsKey(isbn)){
-            if (this.isbnsCheckedOut.contains(isbn)) {
+            if (!this.isbnsCheckedOut.add(isbn)) {
                 throw new IllegalStateException("Book " + isbn + "is already checked Out");
             }else{
-                this.isbnsCheckedOut.add(isbn);
-                System.out.println("Book with ISBN " + isbn + " has been checked out successfully.");
+                System.out.println(Thread.currentThread().getName() + " checked out book with ISBN " +
+                        isbn + " successfully.");
             }
         }else{
             throw new BookNotFoundException("Book with ISBN " + isbn + " not found.");
@@ -62,8 +64,7 @@ public class LibraryCatalog {
 
     public void checkIn(String isbn) throws  BookNotFoundException{
         if(this.books.containsKey(isbn)){
-            if(this.isbnsCheckedOut.contains(isbn)){
-                this.isbnsCheckedOut.remove(isbn);
+            if(this.isbnsCheckedOut.remove(isbn)){
                 System.out.println("Book checked in!");
             }else{
                 System.out.println("Book with ISBN " + isbn + " was not checked out.");

@@ -1,6 +1,8 @@
 package com.practice;
 
 import java.util.List;
+import java.util.Map;
+import java.util.regex.Pattern;
 
 public class Library {
 
@@ -11,7 +13,13 @@ public class Library {
         LibraryCatalog catalogByTitle = new LibraryCatalog(new Strategies.SortByTitle());
         LibraryCatalog catalogByIsbn = new LibraryCatalog(new Strategies.SortByIsbn());
         BookFieldDAO fieldDAO = new BookFieldDAO();
-        List<Book> books = fieldDAO.readAll(System.getenv("BOOKS_CSV"));
+        BulkImportService bulkImportService = new BulkImportService(fieldDAO);
+        Pattern pattern = Pattern.compile("^BOOKS(?:[0-9])?_CSV$");
+        List<String> filePaths = System.getenv().entrySet().stream()
+                .filter(entry -> pattern.matcher(entry.getKey()).matches())
+                .map(Map.Entry::getValue).toList();
+
+        List<Book> books = bulkImportService.importAll(filePaths);
         System.out.println(books);
         for(Book b: books){
             catalogByAuthor.addBook(b);

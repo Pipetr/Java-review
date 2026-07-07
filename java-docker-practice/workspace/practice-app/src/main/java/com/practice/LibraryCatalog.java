@@ -14,6 +14,10 @@ public class LibraryCatalog {
         this.sortingStrategy = sortingStrategy;
     }
 
+    public Set<String> getIsbnsCheckedOut() {
+        return isbnsCheckedOut;
+    }
+
     public void setSortingStrategy(SortingStrategy sortingStrategy){
         this.sortingStrategy = sortingStrategy;
     }

@@ -6,13 +6,11 @@ import java.util.concurrent.TimeUnit;
 
 public class ReturnDesk {
     private final BlockingQueue<String> isbnsReturned;
-    private final LibraryCatalog catalog;
     private volatile boolean running = true;
     private final Thread processingThread;
 
     public ReturnDesk(LibraryCatalog catalog) {
         this.isbnsReturned = new ArrayBlockingQueue<>(5);
-        this.catalog = catalog;
         Runnable processReturns = () -> {
             try{
                 while(running || !isbnsReturned.isEmpty()){

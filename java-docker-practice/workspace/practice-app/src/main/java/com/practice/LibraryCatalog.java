@@ -18,6 +18,10 @@ public class LibraryCatalog {
         return isbnsCheckedOut;
     }
 
+    public List<Book> getBooks() {
+        return books.values().stream().toList();
+    }
+
     public void setSortingStrategy(SortingStrategy sortingStrategy){
         this.sortingStrategy = sortingStrategy;
     }
@@ -31,6 +35,13 @@ public class LibraryCatalog {
             System.out.println("Book with ISBN " + newBook.getIsbn() + " already exists.");
             System.out.println("Book has not been added");
         }
+    }
+
+    public void addBookBatch(List<Book> newBooks){
+        for (Book b: newBooks){
+            books.putIfAbsent(b.getIsbn(), b);
+        }
+        System.out.println("Books successfully added!");
     }
 
     public void removeBook(String isbn) throws BookNotFoundException {
@@ -69,7 +80,7 @@ public class LibraryCatalog {
     public void checkIn(String isbn) throws  BookNotFoundException{
         if(this.books.containsKey(isbn)){
             if(this.isbnsCheckedOut.remove(isbn)){
-                System.out.println("Book checked in!");
+                System.out.println("Book checked in: " + isbn);
             }else{
                 System.out.println("Book with ISBN " + isbn + " was not checked out.");
                 throw new IllegalStateException("Book with ISBN " + isbn + " was not checked out.");

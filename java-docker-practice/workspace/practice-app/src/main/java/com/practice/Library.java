@@ -31,7 +31,6 @@ public class Library {
         }
 
         ReturnDesk returnDesk = new ReturnDesk(catalogByIsbn);
-        List<Book> booksByIsbn = catalogByIsbn.getAllBooksSorted();
         try{
             for(String bookIsbn: catalogByIsbn.getIsbnsCheckedOut()){
                 returnDesk.returnBook(bookIsbn);

@@ -10,4 +10,6 @@ public interface IBookDAO {
     List<Book> findByAuthor(String author);
     void delete(String isbn);
     List<Book> findAll();
+    void checkOut(String isbn) throws IllegalStateException;
+    void checkIn(String isbn) throws IllegalStateException;
 }

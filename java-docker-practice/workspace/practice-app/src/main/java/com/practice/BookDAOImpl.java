@@ -167,13 +167,14 @@ public class BookDAOImpl implements IBookDAO{
             int rowInserted = pstmt.executeUpdate();
             if(rowInserted != 0){
                 conn.commit();
-                System.out.println("Book" + isbn + " checked out!");
+                System.out.println("Book " + isbn + " checked out!");
             }
         }catch (SQLException e){
             if(e.getErrorCode() == 1){
                 throw new IllegalStateException("Book " + isbn + "is already checked out.");
+            } else{
+                throw new IllegalStateException("Checkout failed: " + e.getMessage());
             }
-            throw new IllegalStateException("Checkout failed: " + e.getMessage());
         }
     }
 
@@ -198,28 +199,6 @@ public class BookDAOImpl implements IBookDAO{
 
     public static void main(String[] args) {
         BookDAOImpl dao = new BookDAOImpl();
-        //Book book1 = new Book("0306406152", "Steppenwolf", "Hermann Hesse");
-//        Book book1 = new Book("0140449116","Crime and Punishment","Fyodor Dostoevsky");
-//        Book book2 = new Book("0306406152","Steppenwolf","Hermann Hesse");
-//        List<Book> book3 =  new ArrayList<>();
-//        book3.add(new Book("9780060935467","To Kill a Mockingbird","Harper Lee"));
-//        book3.add(new Book("9780061122415","The Alchemist","Paulo Coelho"));
-//        book3.add(new Book("9780156012195","The Little Prince","Antoine de Saint-Exupéry"));
-//        book3.add(new Book("9780399590504","Educated","Tara Westover"));
-//        book3.add(new Book("9780452526279","Nineteen Eighty-Four","George Orwell"));
-//        book3.add(new Book("9780547928227","The Hobbit","J.R.R. Tolkien"));
-//        book3.add(new Book("9780735211292","Atomic Habits","James Clear"));
-//        book3.add(new Book("9780743273565","The Great Gatsby","F. Scott Fitzgerald"));
-//        book3.add(new Book("9781476746583","All the Light We Cannot See","Anthony Doerr"));
-//        book3.add(new Book("9781619634442","A Court of Thorns and Roses","Sarah J. Maas"));
-//
-//        dao.save(book1);
-//        dao.save(book1);
-//        dao.saveAll(book3);
-//        System.out.println(dao.findByIsbn("0306406152"));
-//        System.out.println(dao.findByAuthor("james clear"));
-        List<Book> allBooks = dao.findAll();
-        allBooks.forEach(System.out::println);
-        //dao.delete("9781619634442");
+        dao.checkIn("9780156012195");
     }
 }

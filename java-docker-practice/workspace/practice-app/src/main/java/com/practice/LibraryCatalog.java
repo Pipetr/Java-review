@@ -7,11 +7,17 @@ public class LibraryCatalog {
     private final ConcurrentHashMap<String, Book> books;
     private final Set<String> isbnsCheckedOut;
     private SortingStrategy sortingStrategy;
+    private IBookDAO bookDao;
 
     public LibraryCatalog(SortingStrategy sortingStrategy) {
         books = new ConcurrentHashMap<>();
         isbnsCheckedOut = ConcurrentHashMap.newKeySet();
         this.sortingStrategy = sortingStrategy;
+    }
+
+    public LibraryCatalog(SortingStrategy sortingStrategy, IBookDAO bookDAO){
+        this(sortingStrategy);
+        this.bookDao = bookDAO;
     }
 
     public Set<String> getIsbnsCheckedOut() {
@@ -31,6 +37,7 @@ public class LibraryCatalog {
         System.out.println("Adding a new book...");
         if(books.putIfAbsent(newBook.getIsbn(), newBook)==null){
             System.out.println("Book with ISBN " + newBook.getIsbn() + " has been added." );
+            if(bookDao != null){ bookDao.save(newBook); }
         } else {
             System.out.println("Book with ISBN " + newBook.getIsbn() + " already exists.");
             System.out.println("Book has not been added");
@@ -38,8 +45,15 @@ public class LibraryCatalog {
     }
 
     public void addBookBatch(List<Book> newBooks){
+        List<Book> toInsert = new ArrayList<>();
         for (Book b: newBooks){
-            books.putIfAbsent(b.getIsbn(), b);
+            if(books.putIfAbsent(b.getIsbn(), b) == null){
+                toInsert.add(b);
+            }
+        }
+
+        if(bookDao != null && !toInsert.isEmpty()){
+            bookDao.saveAll(toInsert);
         }
         System.out.println("Books successfully added!");
     }
@@ -51,6 +65,9 @@ public class LibraryCatalog {
             this.books.remove(isbn);
             isbnsCheckedOut.remove(isbn);
             System.out.println("Book with ISBN " + isbn + " has been removed.");
+            if(bookDao != null){
+                bookDao.delete(isbn);
+            }
             return;
         }
         throw new BookNotFoundException("The ISBN passed was not found");
@@ -71,6 +88,9 @@ public class LibraryCatalog {
             }else{
                 System.out.println(Thread.currentThread().getName() + " checked out book with ISBN " +
                         isbn + " successfully.");
+                if(bookDao != null){
+                    bookDao.checkOut(isbn);
+                }
             }
         }else{
             throw new BookNotFoundException("Book with ISBN " + isbn + " not found.");
@@ -81,6 +101,9 @@ public class LibraryCatalog {
         if(this.books.containsKey(isbn)){
             if(this.isbnsCheckedOut.remove(isbn)){
                 System.out.println("Book checked in: " + isbn);
+                if(bookDao != null){
+                    bookDao.checkIn(isbn);
+                }
             }else{
                 System.out.println("Book with ISBN " + isbn + " was not checked out.");
                 throw new IllegalStateException("Book with ISBN " + isbn + " was not checked out.");

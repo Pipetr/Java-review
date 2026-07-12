@@ -9,7 +9,8 @@ import java.util.regex.Pattern;
 public class LibrarySystem {
     public static void main(String[] args) throws InterruptedException {
         BookFieldDAO bookDao = new BookFieldDAO();
-        LibraryCatalog catalog = new LibraryCatalog(new Strategies.SortByIsbn());
+        BookDAOImpl bookDaoImp = new BookDAOImpl();
+        LibraryCatalog catalog = new LibraryCatalog(new Strategies.SortByIsbn(), bookDaoImp);
         BulkImportService bulkLoader = new BulkImportService(bookDao);
         Pattern pattern = Pattern.compile("^BOOKS(?:[0-9])?_CSV$");
         List<String> filePaths = System.getenv().entrySet().stream()
@@ -28,7 +29,7 @@ public class LibrarySystem {
         for (Thread thread: new Thread[]{patron1,patron2,patron3,patron4,patron5}){
             thread.start();
         }
-        for (Thread thread: new Thread[]{patron1,patron2,patron3,patron4,patron5}){
+        for (Thread thread: new Thread[]{patron1,patron2,patron3}){
             thread.join();
         }
         returnDesk.shutdown();

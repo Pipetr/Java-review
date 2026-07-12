@@ -86,11 +86,16 @@ public class LibraryCatalog {
             if (!this.isbnsCheckedOut.add(isbn)) {
                 throw new IllegalStateException("Book " + isbn + "is already checked Out");
             }else{
+                if(bookDao != null){
+                    try{
+                        bookDao.checkOut(isbn);
+                    }catch (IllegalStateException e){
+                        this.isbnsCheckedOut.remove(isbn);
+                        throw e;
+                    }
+                }
                 System.out.println(Thread.currentThread().getName() + " checked out book with ISBN " +
                         isbn + " successfully.");
-                if(bookDao != null){
-                    bookDao.checkOut(isbn);
-                }
             }
         }else{
             throw new BookNotFoundException("Book with ISBN " + isbn + " not found.");
@@ -100,10 +105,15 @@ public class LibraryCatalog {
     public void checkIn(String isbn) throws  BookNotFoundException{
         if(this.books.containsKey(isbn)){
             if(this.isbnsCheckedOut.remove(isbn)){
-                System.out.println("Book checked in: " + isbn);
                 if(bookDao != null){
-                    bookDao.checkIn(isbn);
+                    try{
+                        bookDao.checkIn(isbn);
+                    }catch (IllegalStateException e){
+                        this.isbnsCheckedOut.add(isbn);
+                        throw e;
+                    }
                 }
+                System.out.println("Book checked in: " + isbn);
             }else{
                 System.out.println("Book with ISBN " + isbn + " was not checked out.");
                 throw new IllegalStateException("Book with ISBN " + isbn + " was not checked out.");

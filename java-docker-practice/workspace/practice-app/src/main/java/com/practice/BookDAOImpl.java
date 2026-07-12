@@ -13,14 +13,19 @@ public class BookDAOImpl implements IBookDAO{
 
     @Override
     public void save(Book book) {
-        String sqlQuery = "INSERT INTO books (isbn, title, author) " +
-                    "VALUES (?, ?, ?)";
+        String sqlQuery = """
+                MERGE INTO books USING DUAL
+                ON (isbn = ?)
+                WHEN NOT MATCHED THEN
+                INSERT (isbn, title, author) VALUES(?, ?, ?)
+                """;
         try(Connection conn = DatabaseConnection.getConnection();
             PreparedStatement pstmt = conn.prepareStatement(sqlQuery)){
             System.out.println("save method");
             pstmt.setString(1, book.getIsbn());
-            pstmt.setString(2, book.getTitle());
-            pstmt.setString(3, book.getAuthor());
+            pstmt.setString(2, book.getIsbn());
+            pstmt.setString(3, book.getTitle());
+            pstmt.setString(4,book.getAuthor());
 
             int rowsInserted = pstmt.executeUpdate();
             System.out.println("rowsInserted: " + rowsInserted);
@@ -31,8 +36,12 @@ public class BookDAOImpl implements IBookDAO{
 
     @Override
     public void saveAll(List<Book> books) {
-        String sqlQuery = "INSERT INTO books (isbn, title, author) " +
-                "VALUES (?, ?, ?)";
+        String sqlQuery = """
+                MERGE INTO books b USING DUAL
+                ON (b.isbn = ?)
+                WHEN NOT MATCHED THEN
+                INSERT (isbn, title, author) VALUES(?, ?, ?)
+                """;
         try(Connection conn = DatabaseConnection.getConnection();
             PreparedStatement pstmt = conn.prepareStatement(sqlQuery)) {
             conn.setAutoCommit(false);
@@ -41,8 +50,9 @@ public class BookDAOImpl implements IBookDAO{
             int count = 0;
             for (Book book: books){
                 pstmt.setString(1, book.getIsbn());
-                pstmt.setString(2, book.getTitle());
-                pstmt.setString(3,book.getAuthor());
+                pstmt.setString(2, book.getIsbn());
+                pstmt.setString(3, book.getTitle());
+                pstmt.setString(4,book.getAuthor());
 
                 pstmt.addBatch();
 
@@ -65,7 +75,9 @@ public class BookDAOImpl implements IBookDAO{
 
     @Override
     public Optional<Book> findByIsbn(String isbn) {
-        String sqlQuery = "SELECT * FROM books WHERE isbn=?";
+        String sqlQuery = """
+        SELECT * FROM books WHERE isbn=?
+        """;
         try(Connection conn = DatabaseConnection.getConnection();
             PreparedStatement pstmt = conn.prepareStatement(sqlQuery)){
             System.out.println("findByIsbn method");
@@ -92,7 +104,9 @@ public class BookDAOImpl implements IBookDAO{
 
     @Override
     public List<Book> findByAuthor(String author) {
-        String sqlQuery = "SELECT * FROM books WHERE UPPER(author)= UPPER(?)";
+        String sqlQuery = """
+        SELECT * FROM books WHERE UPPER(author)= UPPER(?)
+        """;
         try(Connection conn = DatabaseConnection.getConnection();
             PreparedStatement pstmt = conn.prepareStatement(sqlQuery)){
             pstmt.setString(1, author);
@@ -117,7 +131,9 @@ public class BookDAOImpl implements IBookDAO{
 
     @Override
     public void delete(String isbn) {
-        String sqlQuery = "DELETE FROM books WHERE isbn=?";
+        String sqlQuery = """
+        DELETE FROM books WHERE isbn=?
+        """;
         try(Connection conn = DatabaseConnection.getConnection();
             PreparedStatement pstmt = conn.prepareStatement(sqlQuery)){
             conn.setAutoCommit(false);
@@ -135,7 +151,9 @@ public class BookDAOImpl implements IBookDAO{
 
     @Override
     public List<Book> findAll() {
-        String sqlQuery = "SELECT * FROM books";
+        String sqlQuery = """
+        SELECT * FROM books
+        """;
         try(Connection conn = DatabaseConnection.getConnection();
             PreparedStatement pstmt = conn.prepareStatement(sqlQuery)) {
             List<Book> resultBooks = new ArrayList<>();
@@ -159,7 +177,9 @@ public class BookDAOImpl implements IBookDAO{
 
     @Override
     public void checkOut(String isbn) throws IllegalStateException {
-        String sqlQuery = "INSERT INTO checked_out (isbn) VALUES(?)";
+        String sqlQuery = """
+        INSERT INTO checked_out (isbn) VALUES(?)
+        """;
         try(Connection conn = DatabaseConnection.getConnection();
             PreparedStatement pstmt = conn.prepareStatement(sqlQuery)) {
             conn.setAutoCommit(false);
@@ -180,7 +200,9 @@ public class BookDAOImpl implements IBookDAO{
 
     @Override
     public void checkIn(String isbn) throws IllegalStateException {
-        String sqlQuery = "DELETE FROM checked_out WHERE isbn=?";
+        String sqlQuery = """
+        DELETE FROM checked_out WHERE isbn=?
+        """;
         try(Connection conn = DatabaseConnection.getConnection();
             PreparedStatement pstmt = conn.prepareStatement(sqlQuery)){
             conn.setAutoCommit(false);

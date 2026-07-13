@@ -24,8 +24,9 @@ BEGIN
     DELETE FROM checked_out
     WHERE isbn = p_isbn;
 
-    INSERT INTO checkout_log (isbn, action)
-    VALUES (p_isbn, 'CHECKIN');
+--  The trigger will handle this step
+--     INSERT INTO checkout_log (isbn, action)
+--     VALUES (p_isbn, 'CHECKIN');
 
     p_status := 'SUCCESS';
 

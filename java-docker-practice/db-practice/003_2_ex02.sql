@@ -32,8 +32,9 @@ BEGIN
     END IF;
 
     INSERT INTO checked_out (isbn) VALUES (p_isbn);
-    INSERT INTO checkout_log (isbn, borrower_id, action)
-    VALUES (p_isbn, p_borrower_id, 'CHECKOUT');
+--  The trigger will take care of this
+--     INSERT INTO checkout_log (isbn, borrower_id, action)
+--     VALUES (p_isbn, p_borrower_id, 'CHECKOUT');
 
     p_status := 'SUCCESS';
 

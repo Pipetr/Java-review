@@ -1,9 +1,6 @@
 package com.practice;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -219,8 +216,34 @@ public class BookDAOImpl implements IBookDAO{
         }
     }
 
+    @Override
+    public void checkOutViaProcedure(String isbn, int borrowerId) throws IllegalStateException {
+        String sqlQuery = """
+                { CALL library_mgmt.checkout_book(?, ?, ?) }
+                """;
+        try(Connection conn = DatabaseConnection.getConnection();
+            CallableStatement cstmt = conn.prepareCall(sqlQuery)){
+            conn.setAutoCommit(false);
+            cstmt.setString(1, isbn);
+            cstmt.setInt(2, borrowerId);
+            cstmt.registerOutParameter(3, Types.VARCHAR);
+            cstmt.execute();
+
+            String checkOutStatus = cstmt.getString(3);
+            if (checkOutStatus == null || !checkOutStatus.equals("SUCCESS")){
+                    throw new IllegalStateException(checkOutStatus);
+            }
+            conn.commit();
+            System.out.println("Checked out successfully: " + isbn);
+
+
+        }catch(SQLException e){
+            throw new IllegalStateException(e.getMessage());
+        }
+    }
+
     public static void main(String[] args) {
         BookDAOImpl dao = new BookDAOImpl();
-        dao.checkIn("9780156012195");
+        dao.checkOutViaProcedure("9780156012195", 1);
     }
 }

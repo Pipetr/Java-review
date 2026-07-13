@@ -12,4 +12,5 @@ public interface IBookDAO {
     List<Book> findAll();
     void checkOut(String isbn) throws IllegalStateException;
     void checkIn(String isbn) throws IllegalStateException;
+    void checkOutViaProcedure(String isbn, int borrowerId) throws IllegalStateException;
 }

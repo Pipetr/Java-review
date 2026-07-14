@@ -23,10 +23,18 @@ services:
   tomcat:
     image: tomcat:10.1-jdk21-temurin
     container_name: tomcat
+    environment:
+      BOOKS_CSV: ${BOOKS_CSV}
+      BOOKS2_CSV: ${BOOKS2_CSV}
+      BOOKS3_CSV: ${BOOKS3_CSV}
+      DB_URL: ${ORACLE_DB_URL}
+      DB_USER: ${ORACLE_DB_USER}
+      DB_PASSWORD: ${ORACLE_PASSWORD}
     ports:
       - ${TOMCAT_PORTS}
     volumes:
       - ./webapps:/usr/local/tomcat/webapps   # drop a .war here and Tomcat auto-deploys it
+      - ./data:/data
 
   # --- devbox - where the code is written and run ----
   devbox:

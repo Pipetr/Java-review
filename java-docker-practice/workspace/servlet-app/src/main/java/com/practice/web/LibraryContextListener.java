@@ -16,8 +16,7 @@ public class LibraryContextListener implements ServletContextListener {
     public void contextInitialized(ServletContextEvent sce){
         BookFieldDAO bookFieldDAO = new BookFieldDAO();
         BulkImportService importService = new BulkImportService(bookFieldDAO);
-        BookDAOImpl bookDAOImp = new BookDAOImpl();
-        LibraryCatalog catalog = new LibraryCatalog(new Strategies.SortByIsbn(), bookDAOImp);
+        LibraryCatalog catalog = new LibraryCatalog(new Strategies.SortByIsbn());
         Pattern pattern = Pattern.compile("^BOOKS(?:[0-9])?_CSV$");
         List<String> filePaths = System.getenv().entrySet().stream()
                 .filter(entry -> pattern.matcher(entry.getKey()).matches())
@@ -26,10 +25,5 @@ public class LibraryContextListener implements ServletContextListener {
         catalog.addBookBatch(inventory);
         sce.getServletContext().setAttribute("catalog", catalog);
 
-    }
-
-    @Override
-    public void contextDestroyed(ServletContextEvent sce) {
-        ServletContextListener.super.contextDestroyed(sce);
     }
 }

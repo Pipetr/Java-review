@@ -16,7 +16,10 @@ public class BulkImportService {
     }
 
     public List<Book> importAll(List<String> filePaths) {
-
+        if (filePaths == null || filePaths.isEmpty()) {
+            System.out.println("Warning: no file paths provided to importAll");
+            return new ArrayList<>();
+        }
         List<Callable<List<Book>>> importTasks = new ArrayList<>(List.of());
         ExecutorService executor = Executors.newFixedThreadPool(filePaths.size());
         Set<Book> allBooks = new HashSet<>();

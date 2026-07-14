@@ -4,7 +4,7 @@ import java.util.Comparator;
 import java.util.List;
 
 public class Strategies {
-    static class SortByTitle  implements SortingStrategy{
+    public static class SortByTitle  implements SortingStrategy{
 
         @Override
         public List<Book> sort(List<Book> itemsList) {
@@ -14,7 +14,7 @@ public class Strategies {
         }
     }
 
-    static class SortByAuthor implements SortingStrategy{
+    public static class SortByAuthor implements SortingStrategy{
 
         @Override
         public List<Book> sort(List<Book> itemsList) {
@@ -24,7 +24,7 @@ public class Strategies {
         }
     }
 
-    static class SortByIsbn implements SortingStrategy{
+    public static class SortByIsbn implements SortingStrategy{
 
         @Override
         public List<Book> sort(List<Book> itemsList) {
